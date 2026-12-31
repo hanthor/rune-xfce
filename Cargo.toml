@@ -1,12 +1,21 @@
 [package]
 name = "rune-xfce"
 description = "Xfce widgets for the Rune UI framework"
-version.workspace = true
-edition.workspace = true
+version = "0.1.0"
+edition = "2024"
 license = "MIT"
-rust-version.workspace = true
+rust-version = "1.99"
+repository = "https://github.com/hanthor/rune-xfce"
 
 [dependencies]
-rune = { workspace = true }
-rune-desktop = { workspace = true }
-rune-headless = { workspace = true }
+# Rune has no releases yet: every Rune line, here and in rune-desktop, must share this one rev.
+rune = { git = "https://github.com/anomalyco/rune", rev = "fe9b5cfd5409a32d66958d3ecad4645197ae2c75" }
+rune-desktop = { git = "https://github.com/hanthor/rune-desktop", rev = "8731bc2d45754957552a0726ea64838a2881d136" }
+rune-headless = { git = "https://github.com/anomalyco/rune", rev = "fe9b5cfd5409a32d66958d3ecad4645197ae2c75" }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
